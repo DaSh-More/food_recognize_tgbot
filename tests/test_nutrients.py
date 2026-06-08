@@ -6,8 +6,8 @@ from bot.nutrients import CLASS_NAMES, NUTRIENT_TABLE, RU_NAMES, calculate_nutri
 
 def test_class_names_has_exactly_25_in_order():
     assert len(CLASS_NAMES) == 25
-    assert CLASS_NAMES[0] == "rice"
-    assert CLASS_NAMES[-1] == "soup"
+    assert CLASS_NAMES[0] == "ice_cream"
+    assert CLASS_NAMES[-1] == "broccoli"
 
 
 def test_key_sets_match_across_tables():
