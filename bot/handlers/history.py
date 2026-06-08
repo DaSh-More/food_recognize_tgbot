@@ -42,13 +42,15 @@ async def cmd_week(message: Message) -> None:
     tmp.close()
     try:
         fig, ax = plt.subplots(figsize=(8, 4))
-        ax.bar(labels, values, color="#4caf50")
-        ax.set_title("Калории за последние 7 дней")
-        ax.set_ylabel("ккал")
-        ax.grid(axis="y", alpha=0.3)
-        fig.tight_layout()
-        fig.savefig(tmp.name, dpi=110)
-        plt.close(fig)
+        try:
+            ax.bar(labels, values, color="#4caf50")
+            ax.set_title("Калории за последние 7 дней")
+            ax.set_ylabel("ккал")
+            ax.grid(axis="y", alpha=0.3)
+            fig.tight_layout()
+            fig.savefig(tmp.name, dpi=110)
+        finally:
+            plt.close(fig)
 
         total = sum(values)
         await message.answer_photo(

@@ -83,7 +83,7 @@ def calculate_nutrients(detections: list[dict], portion_mass_g: float) -> dict:
         info = NUTRIENT_TABLE.get(cls)
         if info is None:
             continue  # неизвестный класс — не учитываем, но не падаем
-        weight = d["area_ratio"] / total_area
+        weight = d.get("area_ratio", 0.0) / total_area
         component_mass = portion_mass_g * weight
         protein += info["protein"] * component_mass / 100
         fat += info["fat"] * component_mass / 100

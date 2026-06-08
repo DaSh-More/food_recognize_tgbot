@@ -1,5 +1,6 @@
 """Слой данных SQLite через aiosqlite: дневник питания и цели."""
 import json
+import os
 from datetime import date, timedelta
 
 import aiosqlite
@@ -32,6 +33,7 @@ CREATE INDEX IF NOT EXISTS idx_meals_user_date ON meals(user_id, created_at);
 
 
 async def init_db() -> None:
+    os.makedirs(os.path.dirname(config.DB_PATH) or ".", exist_ok=True)
     async with aiosqlite.connect(config.DB_PATH) as db:
         await db.executescript(_SCHEMA)
         await db.commit()

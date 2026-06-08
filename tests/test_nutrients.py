@@ -68,3 +68,17 @@ def test_invariant_assert_fires_on_mismatch():
     code = compile(tampered, nutrients.__file__, "exec")
     with pytest.raises(AssertionError):
         exec(code, {"__name__": "nutrients_tampered_for_test"})
+
+
+def test_detection_missing_area_ratio_does_not_crash():
+    # One detection has no area_ratio; another valid one keeps total_area != 0.
+    dets = [
+        {"class": "rice", "confidence": 0.9},          # missing area_ratio
+        {"class": "egg", "area_ratio": 0.5, "confidence": 0.8},
+    ]
+    r = calculate_nutrients(dets, 250)
+    # missing area_ratio is treated as 0 contribution; egg gets full weight (0.5/0.5=1)
+    # egg per 100g: P12.6 F9.5 C0.7 over 250g
+    assert r["protein"] == pytest.approx(12.6 * 250 / 100)
+    assert r["fat"] == pytest.approx(9.5 * 250 / 100)
+    assert r["carbs"] == pytest.approx(0.7 * 250 / 100)
