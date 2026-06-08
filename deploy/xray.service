@@ -1,0 +1,12 @@
+[Unit]
+Description=Xray VLESS client
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/xray run -c /opt/food-bju-bot/proxy/xray-config.json
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

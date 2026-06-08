@@ -1,0 +1,6 @@
+aiogram>=3.4,<4.0
+aiosqlite>=0.19
+gradio_client>=1.0
+matplotlib>=3.8
+python-dotenv>=1.0
+aiohttp_socks>=0.9
