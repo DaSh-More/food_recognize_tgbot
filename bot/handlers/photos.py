@@ -33,7 +33,15 @@ async def handle_photo(message: Message) -> None:
     tmp = tempfile.NamedTemporaryFile(suffix=".jpg", delete=False)
     tmp.close()
     try:
-        await message.bot.download(photo, destination=tmp.name)
+        try:
+            await message.bot.download(photo, destination=tmp.name)
+        except Exception as e:  # не удалось скачать фото у Telegram — бот не падает
+            logger.exception("Ошибка скачивания фото: %s", e)
+            await message.answer(
+                "⚠️ Не удалось загрузить фото, попробуйте отправить его ещё раз."
+            )
+            return
+
         try:
             detections = await hf_client.detect(tmp.name)
         except Exception as e:  # сеть/таймаут/квота — бот не падает
