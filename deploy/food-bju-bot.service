@@ -1,0 +1,14 @@
+[Unit]
+Description=Food BJU Telegram Bot
+After=network-online.target xray.service
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/food-bju-bot
+ExecStart=/opt/food-bju-bot/.venv/bin/python -m bot.main
+EnvironmentFile=/opt/food-bju-bot/.env
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

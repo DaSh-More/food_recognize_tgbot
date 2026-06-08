@@ -1,0 +1,57 @@
+{
+  "log": { "loglevel": "warning" },
+  "inbounds": [
+    {
+      "tag": "socks-in",
+      "listen": "127.0.0.1",
+      "port": 10808,
+      "protocol": "socks",
+      "settings": { "udp": true }
+    },
+    {
+      "tag": "http-in",
+      "listen": "127.0.0.1",
+      "port": 10809,
+      "protocol": "http"
+    }
+  ],
+  "outbounds": [
+    {
+      "tag": "vless-proxy",
+      "protocol": "vless",
+      "settings": {
+        "vnext": [{
+          "address": "SERVER_HOST",
+          "port": 443,
+          "users": [{
+            "id": "UUID",
+            "encryption": "none",
+            "flow": "xtls-rprx-vision"
+          }]
+        }]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "reality",
+        "realitySettings": {
+          "serverName": "SNI_HOST",
+          "fingerprint": "chrome",
+          "publicKey": "REALITY_PUBLIC_KEY",
+          "shortId": "SHORT_ID"
+        }
+      }
+    },
+    { "tag": "direct", "protocol": "freedom" }
+  ],
+  "routing": {
+    "domainStrategy": "AsIs",
+    "rules": [
+      {
+        "type": "field",
+        "domain": ["domain:telegram.org", "domain:t.me", "domain:hf.space", "domain:huggingface.co"],
+        "outboundTag": "vless-proxy"
+      },
+      { "type": "field", "network": "tcp,udp", "outboundTag": "direct" }
+    ]
+  }
+}
