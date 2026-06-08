@@ -1,5 +1,3 @@
-import importlib
-
 import pytest
 
 from bot import nutrients
@@ -59,7 +57,14 @@ def test_unknown_class_is_skipped_not_crash():
     assert r["protein"] == pytest.approx(2.7 * 0.5)
 
 
-def test_invariant_assert_fires_on_mismatch(monkeypatch):
-    # Removing a key from a copy must be caught by the module's import-time check.
-    # We assert the check exists by re-validating manually here.
-    assert set(NUTRIENT_TABLE) == set(RU_NAMES) == set(CLASS_NAMES)
+def test_invariant_assert_fires_on_mismatch():
+    # Re-execute the module's source with one key removed from a single table so
+    # the key sets no longer match. The module's import-time `assert` must fire.
+    # NOTE: importlib.reload() rebuilds every table fresh from source, so mutating
+    # a live table cannot trigger the assert; we instead exec a tampered source.
+    src = open(nutrients.__file__, encoding="utf-8").read()
+    tampered = src.replace('    "rice": "Рис",\n', "", 1)
+    assert tampered != src, "test fixture failed to tamper the source"
+    code = compile(tampered, nutrients.__file__, "exec")
+    with pytest.raises(AssertionError):
+        exec(code, {"__name__": "nutrients_tampered_for_test"})
