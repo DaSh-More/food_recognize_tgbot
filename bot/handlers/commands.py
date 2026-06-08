@@ -2,7 +2,7 @@
 import logging
 
 from aiogram import F, Router
-from aiogram.filters import Command, CommandStart
+from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.types import CallbackQuery, Message
 from aiogram.utils.keyboard import InlineKeyboardBuilder
 
@@ -47,7 +47,7 @@ async def cmd_help(message: Message) -> None:
 
 
 @router.message(Command("goal"))
-async def cmd_goal(message: Message, command: Command) -> None:
+async def cmd_goal(message: Message, command: CommandObject) -> None:
     args = (command.args or "").split()
     usage = (
         "Укажите цели так: <code>/goal белки жиры углеводы [калории]</code>\n"
