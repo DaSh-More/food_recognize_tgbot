@@ -61,7 +61,7 @@ async def get_today_summary(user_id: int) -> dict:
         cur = await db.execute(
             "SELECT COALESCE(SUM(protein),0), COALESCE(SUM(fat),0), "
             "COALESCE(SUM(carbs),0), COALESCE(SUM(calories),0), COUNT(*) "
-            "FROM meals WHERE user_id=? AND date(created_at)=date('now','localtime')",
+            "FROM meals WHERE user_id=? AND date(created_at,'localtime')=date('now','localtime')",
             (user_id,),
         )
         row = await cur.fetchone()
@@ -118,7 +118,7 @@ async def get_history(user_id: int, limit: int = 10) -> list[dict]:
 async def clear_today(user_id: int) -> int:
     async with aiosqlite.connect(config.DB_PATH) as db:
         cur = await db.execute(
-            "DELETE FROM meals WHERE user_id=? AND date(created_at)=date('now','localtime')",
+            "DELETE FROM meals WHERE user_id=? AND date(created_at,'localtime')=date('now','localtime')",
             (user_id,),
         )
         await db.commit()
@@ -154,7 +154,7 @@ async def get_last_meal(user_id: int) -> dict | None:
     async with aiosqlite.connect(config.DB_PATH) as db:
         cur = await db.execute(
             "SELECT id, detections, mass_g FROM meals "
-            "WHERE user_id=? AND date(created_at)=date('now','localtime') "
+            "WHERE user_id=? AND date(created_at,'localtime')=date('now','localtime') "
             "ORDER BY id DESC LIMIT 1",
             (user_id,),
         )
