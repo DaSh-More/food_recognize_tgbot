@@ -15,6 +15,8 @@ from .handlers import commands, history, photos
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+    force=True,  # импорты хендлеров (matplotlib/gradio) уже трогают root-логгер;
+    # без force basicConfig стал бы no-op и INFO-логи бы подавлялись
 )
 logger = logging.getLogger(__name__)
 
